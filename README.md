@@ -59,6 +59,65 @@ Finally, verify the new endpoint is working by trying it out by going to the `/d
 
 🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
 
+---
+
+## 🚀 Running the Project
+
+### Prerequisites
+
+- Python 3.10 or higher
+- `pip` package manager
+
+### 1. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Start the API Server
+
+```bash
+uvicorn main:app --reload
+```
+
+The `--reload` flag enables automatic reloading when code changes are detected (recommended for development). The server starts on `http://localhost:8000` by default.
+
+### 3. Explore the API
+
+Once the server is running, open your browser and navigate to:
+
+| URL | Description |
+|-----|-------------|
+| `http://localhost:8000/` | Redirects to the interactive API docs |
+| `http://localhost:8000/docs` | Swagger UI — explore and test all endpoints |
+| `http://localhost:8000/countries` | List all available countries |
+| `http://localhost:8000/countries/{country}` | List all cities for a given country |
+| `http://localhost:8000/countries/{country}/{city}/{month}` | Get historical weather data for a city and month |
+
+**Example requests:**
+
+```
+GET http://localhost:8000/countries
+GET http://localhost:8000/countries/Spain
+GET http://localhost:8000/countries/Spain/Madrid/January
+```
+
+### 4. Run the Tests
+
+```bash
+pytest
+```
+
+For verbose output:
+
+```bash
+pytest -v
+```
+
+### Using GitHub Codespaces
+
+If you open this repository in GitHub Codespaces, the environment is pre-configured and the server starts automatically on port 8000. No additional setup is required.
+
 
 
 # Legal Notices
